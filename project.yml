@@ -1,0 +1,75 @@
+# kg-mobile-ios — native Swift/SwiftUI KG mobile client, rebuilt one feature at a time.
+# Feature 1: theme system (JSLY-palette × Claude-iOS fusion, light + dark, AAA-legible).
+# Build: DEVELOPER_DIR=~/Downloads/Xcode-beta.app/Contents/Developer xcodegen && xcodebuild …
+name: KGMobileIOS
+options:
+  bundleIdPrefix: com.jsly
+  deploymentTarget:
+    iOS: "26.0"        # iOS 27 SDK at build time; 26.0 floor (Liquid Glass is 26 baseline).
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "0.1.0"
+targets:
+  KGMobileIOS:
+    type: application
+    platform: iOS
+    settings:
+      base:
+        # Whole-module main-actor isolation (Xcode 26+ app-template default) keeps
+        # SwiftUI + @Observable free of Sendable noise. App target ONLY.
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    sources:
+      - path: Sources
+    info:
+      path: Generated/Info.plist
+      properties:
+        CFBundleDisplayName: Ascent
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchMark
+          UIImageRespectsSafeAreaInsets: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: Dictate your question to the graph by voice.
+        NSSpeechRecognitionUsageDescription: Transcribe your spoken question on-device into the composer.
+  KGMobileIOSTests:
+    type: bundle.unit-test
+    platform: iOS
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    sources: [Tests/Unit]
+    dependencies:
+      - target: KGMobileIOS
+  KGMobileIOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    sources: [Tests/UI]
+    dependencies:
+      - target: KGMobileIOS
+schemes:
+  KGMobileIOS:
+    build:
+      targets:
+        KGMobileIOS: all
+        KGMobileIOSTests: [test]
+        KGMobileIOSUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - KGMobileIOSTests
+        - KGMobileIOSUITests
