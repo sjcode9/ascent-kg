@@ -16,7 +16,7 @@
 
 ## Demo
 
-| `fast` — single-pass, streamed | `agent` — multi-step loop (sped up) |
+| `fast` — single-pass, streamed | `agent` — multi-step loop (ledger at 1.25×) |
 |---|---|
 | ![Fast: tokens stream in, citations render as source cards](docs/screenshots/demo-ask.gif) | ![Agent: live step ledger — plan, retrieve, grade, re-retrieve — then a cited answer](docs/screenshots/demo-agent.gif) |
 

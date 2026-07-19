@@ -197,9 +197,9 @@ final class HandoffScreenshotTests: XCTestCase {
         let depthPill = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Depth:")).firstMatch
         if depthPill.waitForExistence(timeout: 8), composer.waitForExistence(timeout: 5) {
             depthPill.tap()   // fast → agent
-            // Simple definitional UX question — comparison questions send the
-            // agent loop into long non-terminating spirals on this backend.
-            composer.tap(); composer.typeText("What is Hick's law?")
+            // Simple definitional UX question, phrased to miss warm backend
+            // caches so the live ledger is actually visible in the recording.
+            composer.tap(); composer.typeText("Explain Jakob's law")
             if app.buttons["Send"].waitForExistence(timeout: 3) { app.buttons["Send"].tap() }
             // Agent answers don't expose the fast path's "…, p.N" citation
             // label (agent cites carry only a chunkId — see SourceCards) —
