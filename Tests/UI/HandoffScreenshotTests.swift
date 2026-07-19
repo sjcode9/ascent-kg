@@ -186,6 +186,33 @@ final class HandoffScreenshotTests: XCTestCase {
         }
     }
 
+    /// Agent-mode demo drive for the README GIF — plain launch (lived-in
+    /// home), depth toggled to agent, a comparison question the corpus
+    /// answers well. Run while `simctl io recordVideo` captures the window.
+    @MainActor
+    func testDemoAgentForGif() {
+        let app = XCUIApplication()
+        app.launch()
+        let composer = app.textFields["Ask the knowledge graph"]
+        let depthPill = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Depth:")).firstMatch
+        if depthPill.waitForExistence(timeout: 8), composer.waitForExistence(timeout: 5) {
+            depthPill.tap()   // fast → agent
+            // Simple definitional UX question — comparison questions send the
+            // agent loop into long non-terminating spirals on this backend.
+            composer.tap(); composer.typeText("What is Hick's law?")
+            if app.buttons["Send"].waitForExistence(timeout: 3) { app.buttons["Send"].tap() }
+            // Agent answers don't expose the fast path's "…, p.N" citation
+            // label (agent cites carry only a chunkId — see SourceCards) —
+            // wait for the Save action that appears under every done answer.
+            let save = app.buttons["Save"].firstMatch
+            if save.waitForExistence(timeout: 480) {
+                sleep(2)
+                snap(app, "ask-agent-answer")
+            }
+            sleep(4)   // linger on the finished answer for the GIF tail
+        }
+    }
+
     /// Minimal ask→answer drive for the README demo GIF — run while
     /// `simctl io recordVideo` captures the simulator window.
     @MainActor

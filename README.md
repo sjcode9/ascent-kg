@@ -16,7 +16,9 @@
 
 ## Demo
 
-![Ask a question — tokens stream in, citations render as source cards](docs/screenshots/demo-ask.gif)
+| `fast` — single-pass, streamed | `agent` — multi-step loop (sped up) |
+|---|---|
+| ![Fast: tokens stream in, citations render as source cards](docs/screenshots/demo-ask.gif) | ![Agent: live step ledger — plan, retrieve, grade, re-retrieve — then a cited answer](docs/screenshots/demo-agent.gif) |
 
 | Ask | Agent mode | Quote-only | Graph |
 |---|---|---|---|
