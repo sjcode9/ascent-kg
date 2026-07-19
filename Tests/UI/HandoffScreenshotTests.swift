@@ -199,7 +199,7 @@ final class HandoffScreenshotTests: XCTestCase {
             depthPill.tap()   // fast → agent
             // Simple definitional UX question, phrased to miss warm backend
             // caches so the live ledger is actually visible in the recording.
-            composer.tap(); composer.typeText("Explain Jakob's law")
+            composer.tap(); composer.typeText("What is the von Restorff effect?")
             if app.buttons["Send"].waitForExistence(timeout: 3) { app.buttons["Send"].tap() }
             // Agent answers don't expose the fast path's "…, p.N" citation
             // label (agent cites carry only a chunkId — see SourceCards) —

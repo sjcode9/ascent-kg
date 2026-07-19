@@ -34,9 +34,11 @@ struct HomeView: View {
     private let suggestions = ["How does RAG differ from fine-tuning?", "What is hybrid search?",
                                "What is chain-of-verification?", "Perlin noise, simply"]
 
-    private var bookCount: Int { booksStore.books.isEmpty ? 43 : booksStore.books.count }
+    // nil until the book manifest loads — copy drops the count rather than
+    // flashing a stale hardcoded one.
+    private var bookCount: Int? { booksStore.books.isEmpty ? nil : booksStore.books.count }
     private var scopeLabel: String {
-        guard let s = scopeSlug else { return "all \(bookCount) books" }
+        guard let s = scopeSlug else { return bookCount.map { "all \($0) books" } ?? "all books" }
         return booksStore.books.first { $0.slug == s }?.title ?? s
     }
 
@@ -558,7 +560,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 12) {
             ZStack(alignment: .topLeading) {
                 if query.isEmpty {
-                    Text("Ask the \(bookCount)-book graph…").font(.kgMono).foregroundStyle(p.inkMuted)
+                    Text(bookCount.map { "Ask the \($0)-book graph…" } ?? "Ask the graph…").font(.kgMono).foregroundStyle(p.inkMuted)
                 }
                 TextField("", text: $query, axis: .vertical)
                     .font(.kgMono).foregroundStyle(p.ink).tint(p.accent)
