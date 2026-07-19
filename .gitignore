@@ -1,0 +1,9 @@
+# Xcode / XcodeGen — the project is derived from project.yml (run: xcodegen generate)
+KGMobileIOS.xcodeproj/
+Generated/
+build/
+build-ipa/
+DerivedData/
+xcuserdata/
+*.xcarchive/
+.DS_Store
