@@ -79,7 +79,7 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text("kg-mobile-ios").font(.kgChip).foregroundStyle(p.ink)
             Text("Version \(version) · iOS 27").font(.kgCaption).foregroundStyle(p.inkMuted)
-            Text("A knowledge-graph reader over your 43-book corpus.").font(.kgCaption).foregroundStyle(p.inkSoft)
+            Text("A knowledge-graph reader over your personal book corpus.").font(.kgCaption).foregroundStyle(p.inkSoft)
         }
     }
 

@@ -156,7 +156,7 @@ struct SearchView: View {
         } else if results.isEmpty {
             centered {
                 Image(systemName: "text.magnifyingglass").font(.system(size: 36)).foregroundStyle(p.accent)
-                Text("Search the 43-book corpus").font(.kgTitle).foregroundStyle(p.ink)
+                Text(booksStore.books.isEmpty ? "Search the corpus" : "Search the \(booksStore.books.count)-book corpus").font(.kgTitle).foregroundStyle(p.ink)
                 Text("Find the exact passage — scope to one book if you like.").font(.kgCaption).foregroundStyle(p.inkMuted)
             }
         } else {
