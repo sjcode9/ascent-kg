@@ -29,7 +29,7 @@ final class ComposerUITests: XCTestCase {
         app.launchArguments = ["-uitestFreshReading", "-uitestFreshHistory"]   // first-run home → suggestion chips
         app.launch()
 
-        let chip = app.buttons["What is reflexive retrieval?"]
+        let chip = app.buttons["How does RAG differ from fine-tuning?"]
         XCTAssertTrue(chip.waitForExistence(timeout: 12), "suggestion chip missing")
         chip.tap()
 
@@ -54,7 +54,7 @@ final class ComposerUITests: XCTestCase {
         app.buttons["Depth: fast, tap to toggle"].tap()
         XCTAssertTrue(app.buttons["Depth: agent, tap to toggle"].waitForExistence(timeout: 3))
 
-        let chip = app.buttons["What is reflexive retrieval?"]
+        let chip = app.buttons["How does RAG differ from fine-tuning?"]
         XCTAssertTrue(chip.waitForExistence(timeout: 10)); chip.tap()
 
         XCTAssertTrue(app.staticTexts["agent · running"].waitForExistence(timeout: 90),
@@ -260,7 +260,7 @@ final class ComposerUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-uitestFreshReading", "-uitestFreshHistory"]
         app.launch()
-        let chip = app.buttons["What is reflexive retrieval?"]
+        let chip = app.buttons["How does RAG differ from fine-tuning?"]
         XCTAssertTrue(chip.waitForExistence(timeout: 12), "suggestion chip missing"); chip.tap()
         let eyebrow = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "SOURCES ·")).firstMatch
         XCTAssertTrue(eyebrow.waitForExistence(timeout: 180), "no source cards on the live answer")
@@ -343,7 +343,7 @@ final class ComposerUITests: XCTestCase {
         app.launchArguments = ["-uitestFreshReading", "-uitestFreshHistory"]
         app.launch()
 
-        let chip = app.buttons["What is reflexive retrieval?"]
+        let chip = app.buttons["How does RAG differ from fine-tuning?"]
         XCTAssertTrue(chip.waitForExistence(timeout: 12), "suggestion chip missing")
         chip.tap()
 
@@ -373,7 +373,7 @@ final class ComposerUITests: XCTestCase {
         XCTAssertTrue(quotes.waitForExistence(timeout: 12), "quotes pill missing")
         quotes.tap()
 
-        let chip = app.buttons["What is reflexive retrieval?"]
+        let chip = app.buttons["How does RAG differ from fine-tuning?"]
         XCTAssertTrue(chip.waitForExistence(timeout: 5), "suggestion chip missing")
         chip.tap()
 

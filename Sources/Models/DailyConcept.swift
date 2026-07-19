@@ -7,7 +7,7 @@ import Foundation
 nonisolated enum DailyConcept {
     /// Curated concepts the corpus answers well (offline, no network).
     static let pool = [
-        "reflexive retrieval", "contextual retrieval", "corrective RAG (CRAG)",
+        "hybrid search", "query expansion", "retrieval-augmented generation",
         "chain-of-verification", "knowledge graphs", "vector embeddings",
         "Perlin noise", "L-systems", "affordances and signifiers",
         "the product-minded engineer", "feedback loops", "reranking",

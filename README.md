@@ -23,7 +23,7 @@
 | ![Ask home](docs/screenshots/ask-home.png) | ![Agent step ledger](docs/screenshots/ask-agent-ledger.png) | ![Verbatim answer](docs/screenshots/ask-quote-only.png) | ![Graph neighbors](docs/screenshots/graph.png) |
 
 <details>
-<summary>Full gallery (light + dark)</summary>
+<summary>Full gallery (Clay theme, dark)</summary>
 
 | | |
 |---|---|

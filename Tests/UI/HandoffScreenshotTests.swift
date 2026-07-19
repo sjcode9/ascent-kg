@@ -59,7 +59,7 @@ final class HandoffScreenshotTests: XCTestCase {
         }
 
         // 3 — Ask → cited answer (live backend).
-        let chip = app.buttons["What is reflexive retrieval?"]
+        let chip = app.buttons["How does RAG differ from fine-tuning?"]
         if chip.waitForExistence(timeout: 8) {
             chip.tap()
             let citation = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", ", p.")).firstMatch

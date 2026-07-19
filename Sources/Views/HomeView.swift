@@ -31,8 +31,8 @@ struct HomeView: View {
     @ScaledMetric private var spineHeight: CGFloat = 58   // book spine tracks Dynamic Type
     @FocusState private var composerFocused: Bool
 
-    private let suggestions = ["What is reflexive retrieval?", "Explain contextual retrieval",
-                               "How does CRAG work?", "Perlin noise, simply"]
+    private let suggestions = ["How does RAG differ from fine-tuning?", "What is hybrid search?",
+                               "What is chain-of-verification?", "Perlin noise, simply"]
 
     private var bookCount: Int { booksStore.books.isEmpty ? 43 : booksStore.books.count }
     private var scopeLabel: String {
