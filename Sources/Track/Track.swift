@@ -8,7 +8,12 @@ import Foundation
 /// Failure signal: >25% of users switch back within the first session ⇒ the
 /// default theme is wrong (product-instrumentation.md).
 enum Track {
+    /// In-memory per-session tally — the session-summary surfaces (colophon)
+    /// read REAL event counts from here rather than inventing numbers.
+    private(set) static var sessionCounts: [String: Int] = [:]
+
     static func event(_ name: String, _ payload: [String: String] = [:]) {
+        sessionCounts[name, default: 0] += 1
         #if DEBUG
         let pairs = payload.map { "\($0)=\($1)" }.sorted().joined(separator: " ")
         print("📊 \(name) \(pairs)")

@@ -26,6 +26,8 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     sources:
       - path: Sources
+        excludes:
+          - "macOS/**"
     info:
       path: Generated/Info.plist
       properties:
@@ -59,7 +61,55 @@ targets:
     sources: [Tests/UI]
     dependencies:
       - target: KGMobileIOS
+  AscentMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    settings:
+      base:
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.jsly.AscentMac
+    sources:
+      - path: Sources/API
+      - path: Sources/Models
+      - path: Sources/Store/KGStore.swift
+      - path: Sources/Store/HistoryStore.swift
+      - path: Sources/Store/ChatModel.swift
+      - path: Sources/Store/AskRouter.swift
+      - path: Sources/Store/BooksStore.swift
+      - path: Sources/Store/LibraryStore.swift
+      - path: Sources/Store/ReadingProgressStore.swift
+      - path: Sources/Track/Track.swift
+      - path: Sources/macOS
+    info:
+      path: Generated/AscentMac-Info.plist
+      properties:
+        CFBundleDisplayName: Ascent
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+  AscentMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "26.0"
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    sources: [Tests/macOS]
+    dependencies:
+      - target: AscentMac
 schemes:
+  AscentMac:
+    build:
+      targets:
+        AscentMac: all
+        AscentMacTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - AscentMacTests
   KGMobileIOS:
     build:
       targets:
